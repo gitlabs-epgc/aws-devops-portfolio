@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open my AWS and DevOps portfolio and resume for projects in cloud computing, DevOps, and network security.">
+  <title>AWS &amp; DevOps Portfolio</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    } catch { /* Keep dark mode when storage is unavailable. */ }
+  </script>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --page: #060a13;
+      --dots: #8badf120;
+      --panel: #0e1524;
+      --edge: #283650;
+      --glow: #1364f32e;
+      --text: #f6f9ff;
+      --muted: #aebdd3;
+      --subtle: #889bb7;
+      --accent: #64adff;
+      --well: #070e1b;
+      --control: #192438;
+      --hover: #223454;
+      --shadow: #0006;
+    }
+    :root.light {
+      color-scheme: light;
+      --page: #edf3fb;
+      --dots: #537cb431;
+      --panel: #fff;
+      --edge: #cedbef;
+      --glow: #3a8cff1f;
+      --text: #0d1b34;
+      --muted: #465c7a;
+      --subtle: #526788;
+      --accent: #1761d6;
+      --well: #f3f7fe;
+      --control: #f9fbff;
+      --hover: #e7effe;
+      --shadow: #294f861c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      grid-template-columns: minmax(0, 872px);
+      font: 400 16px/1.5 Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 38%, var(--glow), transparent 73%),
+        radial-gradient(var(--dots) 1px, transparent 1px) center / 24px 24px,
+        var(--page);
+    }
+    main {
+      border-radius: 28px;
+      border: 1px solid var(--edge);
+      background: radial-gradient(ellipse 62% 51% at 50% 24%, var(--glow), transparent), var(--panel);
+      box-shadow: 0 26px 80px -12px var(--shadow), inset 0 1px #ffffff08;
+    }
+    header, .badge, .endpoint, .actions, button, a, footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    header {
+      padding: 24px 28px 0;
+      justify-content: space-between;
+    }
+    .badge {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      gap: 8px;
+      border: 1px solid var(--edge);
+      background: var(--panel);
+      padding: 7px 13px;
+      border-radius: 99px;
+    }
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #35dca0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #16ca8f12, 0 0 10px #16ca8f60;
+      margin-right: 2px;
+    }
+    button, a {
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      gap: 9px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--control);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px #ffffff0a, 0 2px 5px #0001;
+    }
+    button:hover, a:hover { background-color: var(--hover); border-color: var(--subtle); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    #theme { width: 42px; height: 42px; border-radius: 50%; color: var(--muted); }
+    .light .sun, :root:not(.light) .moon { display: none; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cloud-art {
+      display: block;
+      width: 100%;
+      height: clamp(196px, 30vh, 264px);
+      margin: -20px auto 0;
+      pointer-events: none;
+    }
+    .content { padding: 0 42px 52px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5.8vw, 52px);
+      line-height: 1.13;
+      font-weight: 740;
+      letter-spacing: -.048em;
+    }
+    .subtitle {
+      margin: 12px 0 34px;
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+    }
+    .subtitle span { color: var(--accent); margin: 0 .32em; }
+    .endpoint {
+      gap: 13px;
+      padding: 10px 10px 10px 20px;
+      border-radius: 14px;
+      background: var(--well);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 2px 6px #0000000a;
+    }
+    .endpoint > svg { color: var(--accent); }
+    code {
+      flex: 1;
+      min-width: 0;
+      font: 13.5px/1.65 ui-monospace, Consolas, monospace;
+      color: var(--muted);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    #copy { min-width: 116px; height: 42px; border-radius: 9px; font-size: 14px; }
+    #copy .icon { width: 17px; }
+    #copy.copied { color: var(--accent); }
+    #copy:not(.copied) .check, #copy.copied .sheets { display: none; }
+    .actions { gap: 16px; margin-top: 26px; }
+    .actions a { min-height: 55px; padding: 12px 26px; border-radius: 12px; }
+    .actions .primary {
+      color: white;
+      background: linear-gradient(175deg, #3184ff, #135beb);
+      border-color: #458fff;
+      box-shadow: 0 6px 23px #136dff38, inset 0 1px #ffffff38;
+    }
+    .actions .primary:hover {
+      background: linear-gradient(175deg, #468fff, #2068ff);
+      box-shadow: 0 6px 25px #136dff60;
+    }
+    .arrow { font: 23px/1 Arial, sans-serif; }
+    footer { color: var(--subtle); font-size: 13px; margin-top: 28px; gap: 9px; }
+    footer b { font-weight: normal; margin: 0 4px; }
+    @media (max-width: 900px) {
+      .content { padding-inline: 24px; }
+      code { font-size: 13px; }
+    }
+    @media (max-width: 800px) {
+      .cloud-art { margin-top: 0; }
+      .endpoint > svg { display: none; }
+    }
+    @media (max-width: 620px) {
+      body { padding: 20px 12px; }
+      main { border-radius: 22px; }
+      header { padding: 16px 16px 0; }
+      .badge { font-size: clamp(10px, 2.85vw, 12px); gap: 5px; padding: 7px 10px; }
+      #theme { width: 38px; height: 38px; }
+      .cloud-art { height: 182px; }
+      .content { padding: 0 18px 26px; }
+      h1 { font-size: clamp(32px, 8.8vw, 38px); }
+      .subtitle { margin: 12px auto 22px; font-size: 14px; }
+      .subtitle span { margin: 0 .08em; }
+      .endpoint { padding: 14px; gap: 10px; flex-direction: column; }
+      code { text-align: center; max-width: 100%; word-break: break-all; }
+      .actions { flex-direction: column; gap: 10px; margin-top: 18px; }
+      .actions a { width: 100%; min-height: 50px; font-size: 15px; padding: 10px; }
+      footer { font-size: 12px; margin-top: 20px; text-align: center; }
+      footer svg { display: none; }
+    }
+    @media (max-width: 460px) {
+      h1 span { display: block; }
+      footer b { display: block; font-size: 0; }
+    }
+    @media (max-width: 409px) {
+      .subtitle span:last-child { display: block; font-size: 0; }
+    }
+    @media (max-width: 350px) {
+      header { padding-inline: 10px; }
+      .cloud-art { height: 156px; }
+      .actions a { font-size: 14px; padding-inline: 4px; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <main class="overflow-hidden">
+    <header>
+      <div class="badge">AWS S3 Static Hosting <span>•</span> <span class="font-mono tabular-nums">ap-south-1</span></div>
+      <button id="theme" type="button" class="shrink-0 transition-colors active:scale-95" aria-label="Switch to light mode">
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </svg>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13.3a9 9 0 0 1-10.2-10.2 9 9 0 1 0 10.2 10.2Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Inline artwork keeps the hub portable. The circuits crop at the viewport edges. -->
+    <svg class="cloud-art select-none" viewBox="-150 0 300 262" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo">
+          <stop stop-color="#237bff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#156bff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="85" x2="404">
+          <stop stop-color="#52cfff"/>
+          <stop offset=".43" stop-color="#368aff" stop-opacity=".74"/>
+          <stop offset="1" stop-color="#2867dc" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="side">
+          <stop stop-color="#338aff"/>
+          <stop offset=".06" stop-color="#0e4eb8"/>
+          <stop offset=".47" stop-color="#153586"/>
+          <stop offset=".5" stop-color="#2564d2"/>
+          <stop offset=".54" stop-color="#0e358c"/>
+          <stop offset=".95" stop-color="#0a2864"/>
+          <stop offset="1" stop-color="#1861ec"/>
+        </linearGradient>
+        <linearGradient id="top" x2=".3" y2="1">
+          <stop stop-color="#1265f9"/>
+          <stop offset=".68" stop-color="#1a85ff"/>
+          <stop offset="1" stop-color="#0835af"/>
+        </linearGradient>
+        <linearGradient id="sky" x1=".2" y1="0" x2=".6" y2="1">
+          <stop stop-color="#99ebff"/>
+          <stop offset=".26" stop-color="#4ebaff"/>
+          <stop offset=".64" stop-color="#227eff"/>
+          <stop offset="1" stop-color="#0e4ee1"/>
+        </linearGradient>
+        <linearGradient id="rim" x2=".35" y2="1">
+          <stop stop-color="#fff"/>
+          <stop offset=".48" stop-color="#a2eeff"/>
+          <stop offset="1" stop-color="#3a9bff"/>
+        </linearGradient>
+        <filter id="blur" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+        <pattern id="mesh" width="80" height="40" patternUnits="userSpaceOnUse">
+          <path d="M0 0 80 40M0 40 80 0" stroke="#65acff" stroke-width=".65" opacity=".28"/>
+        </pattern>
+        <radialGradient id="fade">
+          <stop offset=".24" stop-color="white"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="mesh-fade">
+          <ellipse cx="0" cy="149" rx="435" ry="116" fill="url(#fade)"/>
+        </mask>
+        <g id="node">
+          <circle r="12" fill="url(#halo)"/>
+          <circle r="4" fill="#187eff" stroke="#6bd8ff"/>
+          <circle r="1.7" fill="#edfcff"/>
+        </g>
+        <g id="wires" fill="none" stroke="url(#wire)" stroke-width="1.35" stroke-linejoin="round">
+          <path d="M70 165 195 102h70l94-47M92 186l56-28h67l72-36h121M68 195l70-35m-57 46 63-32h98l34 17h109"/>
+          <path d="m51 191 102 51h116m-152-54 71 35h116l86-43M39 147l135-68h45l62-31h99" opacity=".55"/>
+          <path d="M100 175l90-45h56l68-34h92M102 195h120l75-37h112" stroke-dasharray="3 6" opacity=".75"/>
+        </g>
+        <path id="spark" d="M0-6Q.7-.7 5 0 .7.7 0 6-.7.7-5 0-1-.7 0-6" fill="#94e5ff"/>
+        <path id="plate" d="M-104-6-13-48Q0-54 13-48L104-6Q118 0 104 6L13 48Q0 54-13 48L-104 6Q-118 0-104-6Z"/>
+        <g id="server">
+          <path d="M-111 0H111V12Q111 16 104 19L13 61Q0 67-13 61L-104 19Q-111 16-111 12Z"
+                fill="url(#side)" stroke="#277aff"/>
+          <use href="#plate" fill="url(#top)" stroke="#70d8ff" stroke-width="1.6"/>
+          <use href="#plate" fill="none" stroke="#a0ecff" stroke-width=".9" transform="scale(.89)" opacity=".65"/>
+          <path d="m-90 19 38 17m5 2 5 2" stroke="#68ebff" stroke-linecap="round" stroke-width="2"/>
+          <path d="m80 24 1-.5m6-3 1-.5m6-3 1-.5" stroke="#9dfbff" stroke-linecap="round" stroke-width="3"/>
+        </g>
+        <path id="cloud" d="M-58 137a36 36 0 0 1-4-72 51 51 0 0 1 99-4 31 31 0 0 1 37 18 30 30 0 0 1-8 58Z"/>
+      </defs>
+      <ellipse cy="130" rx="231" ry="130" fill="url(#halo)"/>
+      <rect x="-435" width="870" height="262" fill="url(#mesh)" mask="url(#mesh-fade)"/>
+      <use href="#wires"/>
+      <use href="#wires" transform="scale(-1 1)"/>
+      <use href="#node" x="-195" y="102"/>
+      <use href="#node" x="-148" y="158"/>
+      <use href="#node" x="-276" y="191"/>
+      <use href="#node" x="215" y="158"/>
+      <use href="#node" x="265" y="102"/>
+      <use href="#node" x="188" y="223"/>
+      <use href="#spark" x="-133" y="53"/>
+      <use href="#spark" x="117" y="89"/>
+      <use href="#spark" x="-216" y="200"/>
+      <g fill="#55aeff">
+        <circle cx="161" cy="42" r="2"/><circle cx="-111" cy="107" r="2"/>
+        <circle cx="78" cy="33" r="1.5"/><circle cx="-78" cy="35" r="1.5"/>
+        <circle cx="-254" cy="86" r="1.6"/><circle cx="242" cy="174" r="2.6"/>
+        <circle cx="302" cy="122" r="2"/><circle cx="-287" cy="122" r="2.5"/>
+        <circle cx="-188" cy="223" r="2.5"/><circle cx="174" cy="79" r="2.5"/>
+      </g>
+      <ellipse cy="193" rx="185" ry="69" fill="url(#halo)"/>
+      <use href="#server" y="177"/>
+      <use href="#plate" y="170" fill="#052670" filter="url(#blur)"/>
+      <use href="#server" y="155"/>
+      <ellipse cy="151" rx="66" ry="17" fill="#63ecff" filter="url(#blur)"/>
+      <use href="#cloud" y="6" fill="#0055ff" stroke="#21b8ff" stroke-width="5" filter="url(#blur)"/>
+      <use href="#cloud" y="8" fill="url(#side)" stroke="#40baff" stroke-width="1.3"/>
+      <use href="#cloud" fill="url(#sky)" stroke="url(#rim)" stroke-width="2.6"/>
+      <path d="M-58 70a46 46 0 0 1 87-14" fill="none" stroke="#fff" stroke-width="2" opacity=".43" stroke-linecap="round"/>
+      <g fill="white" transform="translate(0 17) scale(.86)">
+        <text y="95" x="-2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" font-size="62" letter-spacing="-2.5">aws</text>
+        <path d="M-47 102Q-6 125 39 102C42 101 43 103 41 105Q0 137-49 104Q-51 101-47 102Z"/>
+        <path d="M30 100Q41 98 45 101Q46 105 42 114Q41 118 44 116Q53 108 52 97Q43 93 30 98Q26 100 30 100Z"/>
+      </g>
+    </svg>
+
+    <div class="content" style="text-align: center">
+      <h1>AWS &amp; DevOps <span>Portfolio</span></h1>
+      <p class="subtitle">Cloud Computing <span>•</span> DevOps <span>•</span> Network Security</p>
+
+      <div class="endpoint">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m10 13 4-4m-3-2 3-3a5 5 0 1 1 7 7l-3 3m-5 3-3 3a5 5 0 1 1-7-7l3-3" transform="translate(0 1)"/>
+        </svg>
+        <code id="url" class="select-all text-balance">http://portfolio-awsdevops.s3-website.ap-south-1.amazonaws.com/#resume</code>
+        <button type="button" id="copy" class="shrink-0 transition-colors active:scale-95" aria-live="polite">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="sheets">
+              <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+              <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+            </g>
+            <path class="check" d="m4 12 5 5L20 6"/>
+          </svg>
+          <span>Copy URL</span>
+        </button>
+      </div>
+      <div class="actions">
+        <a class="primary transition motion-safe:hover:-translate-y-0.5" href="http://portfolio-awsdevops.s3-website.ap-south-1.amazonaws.com/#resume" target="_blank" rel="noopener noreferrer">
+          Open Portfolio &amp; Resume <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="transition motion-safe:hover:-translate-y-0.5" href="http://portfolio-awsdevops.s3-website.ap-south-1.amazonaws.com/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 10 12 3l8.5 7v9a2 2 0 0 1-2 2h-4v-7h-5v7h-4a2 2 0 0 1-2-2Z"/>
+          </svg>
+          Portfolio Home
+        </a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <svg class="size-4 shrink-0 fill-current" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.2-3.2c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3a4.6 4.6 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+    </svg>
+    <span class="text-balance">Hosted on GitHub Pages <b>•</b> Powered by AWS S3 Website Endpoint</span>
+  </footer>
+  <script>
+    const theme = document.getElementById('theme');
+    const root = document.documentElement;
+    function updateThemeLabel() {
+      const next = root.classList.contains('light') ? 'dark' : 'light';
+      theme.title = 'Switch to ' + next + ' mode';
+      theme.setAttribute('aria-label', theme.title);
+    }
+    updateThemeLabel();
+    theme.addEventListener('click', () => {
+      const light = root.classList.toggle('light');
+      updateThemeLabel();
+      try {
+        localStorage.setItem('portfolio-theme', light ? 'light' : 'dark');
+      } catch { /* The toggle still works for this visit. */ }
+    });
+
+    const copy = document.getElementById('copy');
+    const label = copy.querySelector('span');
+    const url = document.getElementById('url');
+    let reset;
+    copy.addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url.textContent);
+        copied = true;
+      } catch {
+        // Support local files and browsers without the Clipboard API.
+        const selection = window.getSelection();
+        selection.selectAllChildren(url);
+        try { copied = document.execCommand('copy'); } catch { /* Leave selected for manual copying. */ }
+        if (copied) selection.removeAllRanges();
+      }
+      clearTimeout(reset);
+      copy.classList.toggle('copied', copied);
+      label.textContent = copied ? 'Copied!' : 'URL selected';
+      reset = setTimeout(() => {
+        copy.classList.remove('copied');
+        label.textContent = 'Copy URL';
+      }, 2200);
+    });
+  </script>
+</body>
+</html>
